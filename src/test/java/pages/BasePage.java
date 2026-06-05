@@ -6,7 +6,10 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+
+
 import java.time.Duration;
+import java.util.List;
 
 public class BasePage {
     protected WebDriver driver;
@@ -22,6 +25,11 @@ public class BasePage {
         return driver.findElement(locator);
     }
 
+    protected List<WebElement> finds(By locator) {
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
+        return driver.findElements(locator);
+    }
+
     protected void set(By locator, String string) {
         WebElement element = find(locator);
         element.clear();
@@ -31,4 +39,5 @@ public class BasePage {
     protected void click(By locator) {
         find(locator).click();
     }
+
 }
